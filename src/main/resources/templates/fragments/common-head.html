@@ -1,0 +1,8 @@
+<head th:fragment="commonHead(pageTitle)">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/x-icon" th:href="@{/assets/images/favicon.ico}"/>
+  <link rel="stylesheet" th:href="@{/tailwind.css}"/>
+  <script th:src="@{/js/scripts.js}" defer></script>
+  <title th:text="${pageTitle}">Evently</title>
+</head>

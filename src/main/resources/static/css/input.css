@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+@import "tailwindcss";
+
+@source not "../js/daisyui.mjs";
+
+@plugin "../js/daisyui.mjs";
+
+@theme {
+    --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@utility wrapper {
+    @apply max-w-7xl lg:mx-auto p-5 md:px-10 xl:px-0 w-full;
+}
+
+@utility wrapper-sm {
+    @apply max-w-5xl lg:mx-auto p-5 md:px-10 xl:px-0 w-full;
+}
+
+@utility flex-center {
+    @apply flex justify-center items-center;
+}
+
+@utility gradient-text {
+    @apply inline-block bg-linear-to-r from-fuchsia-500 via-orange-500 to-amber-400 bg-clip-text text-transparent;
+}
+
+@keyframes water-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    33% {
+        transform: translate3d(3px, -6px, 0) rotate(0.7deg);
+    }
+    66% {
+        transform: translate3d(-3px, -3px, 0) rotate(-0.7deg);
+    }
+}
+
+@keyframes tile-pop {
+    0% {
+        opacity: 0;
+        scale: 0.72;
+    }
+    65% {
+        opacity: 1;
+        scale: 1.04;
+    }
+    100% {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@layer components {
+    .floating-canvas {
+        @apply pointer-events-none absolute inset-0 z-10 overflow-x-clip;
+    }
+
+    .floating-tile {
+        @apply pointer-events-auto absolute rounded-2xl p-2 bg-[#232326]/90 border border-white/10 select-none overflow-hidden transition-shadow duration-300 hover:z-30 hover:shadow-black/80;
+        opacity: 0;
+        scale: 0.72;
+        animation: tile-pop var(--pop-duration, 0.45s) cubic-bezier(0.22, 1.25, 0.36, 1) var(--pop-delay, 0s) forwards,
+        water-float var(--float-duration, 7.5s) ease-in-out var(--float-delay, 0s) infinite;
+        will-change: transform, opacity, scale;
+    }
+
+    .floating-tile-img {
+        @apply w-full h-full rounded-xl object-cover block transition-transform duration-500 ease-out;
+    }
+
+    .floating-tile:hover .floating-tile-img {
+        @apply scale-105;
+    }
+
+    .mobile-cluster-canvas {
+        @apply hidden max-[450px]:block relative w-full h-64 mt-8 overflow-hidden select-none;
+    }
+
+    .mobile-cluster-tile {
+        @apply absolute rounded-2xl p-1.5 bg-[#232326]/95 border border-white/10 shadow-2xl overflow-hidden;
+        opacity: 0;
+        scale: 0.72;
+        animation: tile-pop var(--pop-duration, 0.45s) cubic-bezier(0.22, 1.25, 0.36, 1) var(--pop-delay, 0s) forwards,
+        water-float var(--float-duration, 7.5s) ease-in-out var(--float-delay, 0s) infinite;
+        will-change: transform, opacity, scale;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-tile {
+        opacity: 1;
+        scale: 1;
+        animation: none;
+    }
+
+    .mobile-cluster-tile {
+        opacity: 1;
+        scale: 1;
+        animation: none;
+    }
+}
+
+@layer components {
+    .dot-grid-bg {
+        background-image: radial-gradient(
+                circle,
+                rgb(255 255 255 / 0.055) 0.75px,
+                transparent 0.75px
+        );
+        background-size: 9px 9px;
+        -webkit-mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgb(0 0 0 / 0.35) 18%,
+                #000 38%,
+                #000 85%,
+                transparent 100%
+        ),
+        radial-gradient(ellipse 90% 80% at 50% 50%, #000 60%, transparent 100%);
+        mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgb(0 0 0 / 0.35) 18%,
+                #000 38%,
+                #000 85%,
+                transparent 100%
+        ),
+        radial-gradient(ellipse 90% 80% at 50% 50%, #000 60%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+    }
+}

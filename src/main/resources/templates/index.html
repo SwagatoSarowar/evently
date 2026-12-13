@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="dark" xmlns:th="http://www.thymeleaf.org"
+>
+  <head th:replace="~{fragments/common-head :: commonHead('Evently - Event Management Platform')}"></head>
+  <body class="bg-[#151515]">
+    <main>
+      <div th:replace="~{fragments/navbar :: navbar('home')}"></div>
+      <!--      Toast Notification -->
+      <div th:replace="~{fragments/toast :: toast(${toastMessage}, ${toastType})}"></div>
+      <!--      -------------      -->
+      <section>
+        <div class="max-[450px]:-mt-10 min-h-screen wrapper flex-center">
+          <div class="text-center z-99">
+            <img
+                  src="/assets/images/logo-long-white.svg"
+                  alt="Logo"
+                  class="w-28 sm:w-32 md:w-36 object-cover mx-auto"
+            />
+            <div class="max-w-105">
+              <h1
+                    class="text-3xl sm:text-5xl md:text-7xl font-semibold my-6 max-w-[320px] mx-auto"
+              >
+                Delightful events <span class="gradient-text">start here</span>
+              </h1>
+              <p class="text-base sm:text-lg text-[#777777] font-medium">
+                Whether it's a weekend workshop, gallery opening, or community
+                meetup, Evently brings people together fast.
+              </p>
+            </div>
+            <div class="flex flex-col justify-center items-center gap-4 my-8">
+              <div class="">
+                <a
+                      th:href="@{/events/create}"
+                      class="bg-white text-base sm:text-lg px-5 py-2 font-medium rounded-full text-black cursor-pointer hover:bg-[#353535] hover:text-white duration-300 max-w-fit relative"
+                >
+                  Create Your First Event
+                </a>
+              </div>
+              <a
+                    th:href="@{/events}"
+                    class="text-[#777] font-semibold hover:text-white duration-300 text-sm sm:text-base"
+              >
+                Discover Events ->
+              </a>
+            </div>
+          </div>
+        </div>
+        <div th:replace="~{fragments/images-cluster :: images-cluster}"></div>
+      </section>
+
+      <section class="relative z-99">
+        <div
+              class="pointer-events-none absolute inset-x-0 -top-28 h-28 bg-linear-to-b from-transparent to-[#151515]"
+        ></div>
+        <div class="bg-[#151515] pt-45">
+          <div class="wrapper-sm">
+            <div>
+              <h3 class="text-lg md:text-xl font-semibold mb-4 md:mb-6 lg:mb-8">
+                Upcoming Events
+              </h3>
+              <div
+                    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+              >
+                <!-- design for a single card -->
+                <a href="#">
+                  <div
+                        class="card shadow-sm bg-white/4 border border-white/6 hover:border-white/14 transition-colors duration-300"
+                  >
+                    <div class="card-body p-4">
+                      <img
+                            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+                            alt="Shoes"
+                            class="w-16 h-16 object-cover rounded-lg"
+                      />
+                      <h2 class="card-title mt-2 -mb-1 text-base font-medium">
+                        Card Title
+                      </h2>
+                      <p
+                            class="line-clamp-2 leading-relaxed text-white/60 text-sm"
+                      >
+                        A card component has a figure, a body part, and inside
+                        body there are title and actions parts
+                      </p>
+                    </div>
+                  </div>
+                </a>
+                <!-- comes the rest of the cards (events) -->
+              </div>
+            </div>
+
+            <div class="my-20">
+              <h3 class="text-lg md:text-xl font-semibold mb-4 md:mb-6 lg:mb-8">
+                Browse by Category
+              </h3>
+              <div
+                    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+              >
+                <a href="#">
+                  <div
+                        class="card shadow-sm bg-white/4 border border-white/6 hover:border-white/14 transition-colors duration-300"
+                  >
+                    <div class="card-body p-4">
+                      <img
+                            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+                            alt="Shoes"
+                            class="w-8 h-8 object-cover rounded-lg"
+                      />
+                      <h2 class="card-title mt-8 text-base font-medium">
+                        Card Title
+                      </h2>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer th:replace="~{fragments/footer}"></footer>
+  </body>
+</html>

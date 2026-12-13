@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: evently
+  datasource:
+    url: jdbc:mysql://localhost:3306/evently_db?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  session:
+    jdbc:
+      table-name: SPRING_SESSION
+      initialize-schema: always

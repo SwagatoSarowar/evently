@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/common-head :: commonHead('Sign In - Evently')}"></head>
+  <body class="bg-[#151515]">
+    <main class="min-h-screen flex-center">
+      <!--    Toast Notification -->
+      <div th:replace="~{fragments/toast :: toast(${toastMessage}, ${toastType})}"></div>
+      <!--      -------------      -->
+      <div class="w-full max-w-md rounded-2xl bg-white/4 border border-white/10 p-6 sm:p-8"
+      >
+        <!-- Header -->
+        <div class="mb-6">
+          <div class="mb-8">
+            <img
+                  src="/assets/images/logo-long-white.svg"
+                  alt="logo"
+                  class="w-40 mx-auto"
+            />
+          </div>
+          <h1 class="text-xl font-semibold tracking-tight text-white">
+            Welcome Back
+          </h1>
+          <p class="mt-1 text-sm text-zinc-400">
+            Sign in to manage your events and tickets.
+          </p>
+        </div>
+
+        <!-- Form -->
+        <form action="#" method="POST" th:action="@{/auth/signin}" class="space-y-4">
+          <div>
+            <label
+                  for="email"
+                  class="block text-xs font-medium text-zinc-300 mb-1.5"
+            >Email address</label
+            >
+            <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full rounded-xl bg-[#141416] border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-white/30 focus:ring-2 focus:ring-white/10"
+            />
+          </div>
+
+          <div>
+            <label
+                  for="password"
+                  class="block text-xs font-medium text-zinc-300 mb-1.5"
+            >Password</label
+            >
+            <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  placeholder="••••••••"
+                  class="w-full rounded-xl bg-[#141416] border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-white/30 focus:ring-2 focus:ring-white/10"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button
+                  type="submit"
+                  class="w-full mt-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 active:scale-[0.99] cursor-pointer"
+            >
+              Sign In
+            </button>
+            <a
+                  th:href="@{/}"
+                  class="w-full mt-2 rounded-xl bg-red-500 px-4 py-2.5 text-sm text-center font-medium text-white transition hover:bg-red-600 active:scale-[0.99] cursor-pointer"
+            >
+              Cancel
+            </a>
+          </div>
+        </form>
+
+        <!-- Footer Link -->
+        <p class="mt-6 text-center text-xs text-zinc-400">
+          Don't have an account?
+          <a
+                th:href="@{/auth/sign-up}"
+                class="ml-1 font-medium text-white hover:text-blue-300 duration-300"
+          >Sign up</a
+          >
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

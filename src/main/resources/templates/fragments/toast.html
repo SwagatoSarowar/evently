@@ -1,0 +1,9 @@
+<div th:fragment="toast(message, type)"
+     th:if="${message != null and !#strings.isEmpty(message)}"
+     id="app-toast"
+     class="toast toast-top toast-end z-200 transition-opacity duration-300">
+  <div class="alert shadow-lg"
+       th:classappend="${type == 'error'} ? ' alert-error' : (${type == 'warning'} ? ' alert-warning' : ' alert-success')">
+    <span th:text="${message}" class="font-medium">Notification message</span>
+  </div>
+</div>

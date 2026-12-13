@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="dark" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/common-head :: commonHead('Sign Up - Evently')}"></head>
+  <body class="bg-[#151515]">
+    <main class="min-h-screen flex-center">
+      <div
+            class="w-full max-w-md rounded-2xl bg-white/4 border border-white/10 p-6 sm:p-8"
+      >
+        <!-- Header -->
+        <div class="mb-6">
+          <div class="mb-8">
+            <img
+                  src="/assets/images/logo-long-white.svg"
+                  alt="logo"
+                  class="w-40 mx-auto"
+            />
+          </div>
+          <h1 class="text-xl font-semibold tracking-tight text-white">
+            Create an account
+          </h1>
+          <p class="mt-1 text-sm text-zinc-400">
+            Join to discover and host events near you.
+          </p>
+        </div>
+
+        <!-- Form -->
+        <form action="#" method="POST" th:action="@{/auth/signup}" th:object="${signupRequest}" class="space-y-4">
+          <div>
+            <label
+                  for="fullName"
+                  class="block text-xs font-medium text-zinc-300 mb-1.5"
+            >Full name</label
+            >
+            <input
+                  th:field="*{firstName}"
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  required
+                  placeholder="Jane Doe"
+                  class="w-full rounded-xl bg-[#141416] border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-white/30 focus:ring-2 focus:ring-white/10"
+            />
+            <p th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"
+               class="text-red-400 text-sm font-medium"></p>
+          </div>
+
+          <div>
+            <label
+                  for="email"
+                  class="block text-xs font-medium text-zinc-300 mb-1.5"
+            >Email address</label
+            >
+            <input
+                  th:field="*{email}"
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full rounded-xl bg-[#141416] border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-white/30 focus:ring-2 focus:ring-white/10"
+            />
+            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-red-400 text-sm font-medium"></p>
+          </div>
+
+          <div>
+            <label
+                  for="password"
+                  class="block text-xs font-medium text-zinc-300 mb-1.5"
+            >Password</label
+            >
+            <input
+                  th:field="*{password}"
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  placeholder="••••••••"
+                  class="w-full rounded-xl bg-[#141416] border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-white/30 focus:ring-2 focus:ring-white/10"
+            />
+            <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}"
+               class="text-red-400 text-sm font-medium"></p>
+          </div>
+
+          <div>
+            <label
+                  for="confirmPassword"
+                  class="block text-xs font-medium text-zinc-300 mb-1.5"
+            >Confirm Password</label
+            >
+            <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  required
+                  placeholder="••••••••"
+                  class="w-full rounded-xl bg-[#141416] border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-white/30 focus:ring-2 focus:ring-white/10"
+            />
+            <p th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"
+               class="text-red-400 text-sm font-medium"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button
+                  type="submit"
+                  class="w-full mt-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 active:scale-[0.99] cursor-pointer"
+            >
+              Sign Up
+            </button>
+            <a
+                  th:href="@{/}"
+                  class="w-full mt-2 rounded-xl bg-red-500 px-4 py-2.5 text-sm text-center font-medium text-white transition hover:bg-red-600 active:scale-[0.99] cursor-pointer"
+            >
+              Cancel
+            </a>
+          </div>
+        </form>
+
+        <!-- Footer Link -->
+        <p class="mt-6 text-center text-xs text-zinc-400">
+          Already have an account?
+          <a
+                th:href="@{/auth/sign-in}"
+                class="font-medium text-white hover:text-blue-300 duration-300"
+          >Sign in</a
+          >
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

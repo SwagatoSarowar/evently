@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/common-head :: commonHead('Page Not Found - Evently')}"></head>
+  <body class="min-h-screen bg-[#151515] text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200 flex flex-col">
+    <div th:replace="~{fragments/navbar :: navbar('')}"></div>
+    
+    <main class="flex-1 flex items-center justify-center px-6 py-16">
+      <div class="max-w-md w-full text-center">
+        <p class="text-xs font-mono uppercase tracking-[0.2em] text-indigo-400 mb-3">
+          Error 404
+        </p>
+
+        <h1 class="text-6xl sm:text-7xl font-bold tracking-tight text-white mb-4">
+          404
+        </h1>
+
+        <h2 class="text-xl font-semibold text-zinc-100 mb-2">
+          This page could not be found
+        </h2>
+
+        <p class="text-sm leading-relaxed text-zinc-400 mb-8">
+          The event, link, or route you are looking for may have been moved, removed, or never existed.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a th:href="@{/}"
+             class="w-full sm:w-auto inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-500 transition-colors">
+            Back to Home
+          </a>
+          <a th:href="@{/events}"
+             class="w-full sm:w-auto inline-flex items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900/70 px-5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-zinc-800 hover:text-white transition-colors">
+            View Events
+          </a>
+        </div>
+
+        <!-- Subtle Request Path Readout (optional) -->
+        <p th:if="${path}" class="mt-8 text-xs font-mono text-zinc-500 truncate">
+          Requested path: <span th:text="${path}">/missing</span>
+        </p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-zinc-800/60 py-5 px-6 text-center text-xs text-zinc-500">
+      Evently
+    </footer>
+
+  </body>
+</html>
